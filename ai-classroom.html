@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brilliants AI | 3D AI Classroom</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124, 77, 242, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(6, 182, 212, 0.1), transparent 38%),
+        #efeef7;
+      color: #20143f;
+    }
+
+    .topbar {
+      background: linear-gradient(180deg, #2b1a56, #1b0f3b);
+      color: #ffffff;
+      padding: 11px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(20, 12, 46, 0.25);
+    }
+
+    .nav-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .nav-group a {
+      color: #ffffff;
+      text-decoration: none;
+      background: linear-gradient(180deg, #7c4df2, #5828d4);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 3px 0 #39149c, 0 6px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 130ms ease, box-shadow 130ms ease;
+    }
+
+    .nav-group a:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #39149c;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 22px auto;
+      padding: 0 16px 40px;
+      perspective: 1100px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 265px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff, #faf8ff);
+      border: 1px solid #e3dcf5;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 7px 0 #d9d1ee,
+        0 18px 32px rgba(32, 20, 63, 0.1);
+      transition: transform 180ms ease;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .avatar-box { text-align: center; }
+
+    .avatar-ring {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #8b5cf6, #4f20c4);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 800;
+      border: 3px solid #ffffff;
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.35),
+        0 6px 0 #33118c,
+        0 14px 24px rgba(79, 32, 196, 0.28);
+    }
+
+    .status-pill {
+      display: inline-block;
+      background: linear-gradient(180deg, #f5f0ff, #e7ddff);
+      color: #4f20c4;
+      border: 1px solid #d5c6ff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-top: 6px;
+      box-shadow: 0 2px 0 #cbb8ff;
+    }
+
+    .speech-bubble {
+      background: linear-gradient(180deg, #f8f5ff, #f1ecfe);
+      border: 1px solid #e2d9f8;
+      border-left: 4px solid #6d3ce8;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 14px;
+      text-align: left;
+      box-shadow: inset 0 1px 0 #ffffff, 0 3px 8px rgba(32, 20, 63, 0.05);
+    }
+
+    .topic-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    select, input {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid #d7cef0;
+      font-size: 13px;
+      color: #20143f;
+      background: #f8f6fe;
+      box-shadow: inset 0 2px 4px rgba(32, 20, 63, 0.06), 0 2px 0 #ffffff;
+    }
+
+    input { flex: 1; min-width: 180px; }
+
+    .board-frame {
+      border-radius: 16px;
+      padding: 6px;
+      background: linear-gradient(180deg, #3c3063, #231a40);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 7px 0 #150f29,
+        0 16px 28px rgba(23, 18, 43, 0.28);
+    }
+
+    canvas {
+      width: 100%;
+      height: 250px;
+      border-radius: 11px;
+      background: #17122b;
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    button:active {
+      transform: translateY(3px);
+    }
+
+    .btn-main {
+      background: linear-gradient(180deg, #7e4ff5, #5b2ad8);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 0 #3c179e, 0 8px 16px rgba(91, 42, 216, 0.25);
+    }
+
+    .btn-main:active {
+      box-shadow: 0 1px 0 #3c179e;
+    }
+
+    .btn-calm {
+      background: linear-gradient(180deg, #fff6e3, #ffe7ba);
+      color: #874800;
+      border: 1px solid #edc06c;
+      box-shadow: 0 4px 0 #d49f46, 0 8px 14px rgba(135, 72, 0, 0.14);
+    }
+
+    .btn-calm:active {
+      box-shadow: 0 1px 0 #d49f46;
+    }
+
+    .btn-soft {
+      background: linear-gradient(180deg, #f5f0ff, #e5dbff);
+      color: #4f20c4;
+      border: 1px solid #d2c2ff;
+      box-shadow: 0 4px 0 #baa5f7, 0 8px 14px rgba(79, 32, 196, 0.12);
+    }
+
+    .btn-soft:active {
+      box-shadow: 0 1px 0 #baa5f7;
+    }
+
+    @media (max-width: 740px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>ceo: Kwaw Wesley Manuel · Brilliants AI 3D Classroom</span>
+    <div class="nav-group">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="quiz-room.html">Dark Quiz Room</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="grid">
+      <div class="card avatar-box">
+        <div class="avatar-ring" id="tutorAvatar">A</div>
+        <div style="font-weight: 800; font-size: 15px;">Ms. Aria (AI Tutor)</div>
+        <div style="font-size: 12px; color: #6d6688;" id="classInfo">Class: SHS</div>
+        <div class="status-pill" id="tutorStatus">Fetching lesson...</div>
+        <div class="speech-bubble" id="tutorSpeech">
+          Loading a lesson from the internet so we can break it down step by step.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="topic-bar">
+          <select id="subjectPick" onchange="loadSubjectTopic()">
+            <option value="Geography">Geography</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Physics">Physics</option>
+            <option value="Biology">Biology</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="General Science">General Science</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Agriculture Science">Agriculture Science</option>
+            <option value="Add Maths">Add Maths</option>
+            <option value="English Language">English Language</option>
+            <option value="Design and Communication Technology">Design and Communication Technology</option>
+            <option value="Accounting">Accounting</option>
+            <option value="Business">Business</option>
+          </select>
+
+          <input
+            type="text"
+            id="customTopicInput"
+            placeholder="Type any topic to teach (e.g. Osmosis, Quadratic equation, Inflation)..."
+          />
+          <button type="button" class="btn-main" onclick="loadCustomTopic()">Teach Topic</button>
+        </div>
+
+        <div class="board-frame">
+          <canvas id="whiteboard" width="640" height="250"></canvas>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-main" onclick="advanceStep()">Next Whiteboard Point →</button>
+          <button type="button" class="btn-calm" onclick="calmExplain()">I Don't Understand — Explain Calmly</button>
+          <button type="button" class="btn-soft" onclick="replayStep()">Rewrite Point</button>
+        </div>
+
+        <div class="btn-row">
+          <input
+            type="text"
+            id="directQuestion"
+            placeholder="Tell Ms. Aria directly what you don't understand..."
+          />
+          <button type="button" class="btn-main" onclick="answerDirectly()">Tell Teacher</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STARTER_TOPICS = {
+        Geography: "Plate tectonics",
+        Chemistry: "Chemical bond",
+        Physics: "Newton's laws of motion",
+        Biology: "Photosynthesis",
+        Mathematics: "Algebra",
+        "General Science": "States of matter",
+        "Computer Science": "Central processing unit",
+        "Agriculture Science": "Soil",
+        "Add Maths": "Quadratic equation",
+        "English Language": "Grammar",
+        "Design and Communication Technology": "Graphic design",
+        Accounting: "Accounting",
+        Business: "Supply and demand"
+      };
+
+      const canvas = document.getElementById("whiteboard");
+      const ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+
+      let activeTitle = "Photosynthesis";
+      let points = [];
+      let ptIndex = 0;
+      let charPos = 0;
+      let writeTimer = null;
+
+      function setStatus(msg) {
+        const el = document.getElementById("tutorStatus");
+        if (el) el.textContent = msg;
+      }
+
+      function setSpeech(msg) {
+        const el = document.getElementById("tutorSpeech");
+        if (el) el.textContent = msg;
+      }
+
+      function loadClassLabel() {
+        try {
+          const raw =
+            localStorage.getItem("brilliantsStudent") ||
+            localStorage.getItem("brilliantsUser") ||
+            "null";
+          const u = JSON.parse(raw);
+          const infoEl = document.getElementById("classInfo");
+          if (u && (u.schoolLevel || u.stage) && infoEl) {
+            infoEl.textContent = `Class: ${String(u.schoolLevel || u.stage).trim()}`;
+          }
+        } catch (e) {}
+      }
+
+      function splitIntoPoints(summaryText, topicName) {
+        const clean = String(summaryText || "").replace(/\s+/g, " ").trim();
+        const sentences = clean.match(/[^.!?]+[.!?]+/g) || (clean ? [clean] : []);
+        const built = sentences.slice(0, 4).map((s, idx) => `Part ${idx + 1}: ${s.trim()}`);
+        if (built.length === 0) {
+          built.push(`Part 1: Overview of ${topicName}.`);
+        }
+        return built;
+      }
+
+      function renderBoard(text, count) {
+        if (!ctx || !canvas) return;
+        try {
+          ctx.fillStyle = "#17122b";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = "#b9a6ff";
+          ctx.font = "bold 15px Arial";
+          ctx.fillText(`Whiteboard Topic: ${activeTitle}`, 20, 32);
+
+          ctx.strokeStyle = "rgba(255,255,255,0.14)";
+          ctx.beginPath();
+          ctx.moveTo(20, 46);
+          ctx.lineTo(canvas.width - 20, 46);
+          ctx.stroke();
+
+          const part = String(text || "").slice(0, Math.max(0, count));
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "16px Arial";
+
+          const words = part.split(" ");
+          let line = "";
+          let y = 78;
+          for (let i = 0; i < words.length; i++) {
+            const test = line + words[i] + " ";
+            if (ctx.measureText(test).width > canvas.width - 44 && line) {
+              ctx.fillText(line.trim(), 20, y);
+              line = words[i] + " ";
+              y += 28;
+            } else {
+              line = test;
+            }
+          }
+          if (line.trim()) ctx.fillText(line.trim(), 20, y);
+        } catch (e) {}
+      }
+
+      function writePoint(text) {
+        clearInterval(writeTimer);
+        charPos = 0;
+        setStatus("Writing on whiteboard...");
+        setSpeech(text);
+
+        if (!ctx) {
+          setStatus("Teaching — ready for questions");
+          return;
+        }
+
+        writeTimer = setInterval(() => {
+          charPos += 3;
+          renderBoard(text, charPos);
+          if (charPos >= text.length) {
+            clearInterval(writeTimer);
+            setStatus("Teaching — ready for questions");
+          }
+        }, 22);
+      }
+
+      async function fetchTopicLesson(topicQuery) {
+        const cleanTopic = String(topicQuery || "").trim();
+        if (!cleanTopic) return;
+
+        clearInterval(writeTimer);
+        setStatus("Searching internet...");
+        setSpeech(`Looking up "${cleanTopic}" so I can teach it clearly.`);
+
+        try {
+          const encoded = encodeURIComponent(cleanTopic);
+          const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encoded}`);
+          if (!res.ok) throw new Error("Topic not found");
+          const data = await res.json();
+          activeTitle = data && data.title ? data.title : cleanTopic;
+          points = splitIntoPoints(data && data.extract ? data.extract : "", activeTitle);
+          ptIndex = 0;
+          writePoint(points[0]);
+        } catch (e) {
+          activeTitle = cleanTopic;
+          points = [
+            `Part 1: We are exploring ${cleanTopic}. Break it down into key terms and real-life examples.`,
+            `Part 2: Ask me directly below if a specific part of ${cleanTopic} feels unclear.`
+          ];
+          ptIndex = 0;
+          writePoint(points[0]);
+        }
+      }
+
+      window.advanceStep = function () {
+        if (!points.length) return;
+        ptIndex = (ptIndex + 1) % points.length;
+        writePoint(points[ptIndex]);
+      };
+
+      window.replayStep = function () {
+        if (!points.length) return;
+        writePoint(points[ptIndex]);
+      };
+
+      window.calmExplain = function () {
+        const current = points[ptIndex] || activeTitle;
+        const calm = `Take a breath—no rush at all. Let's look gently at "${current}". Focus first on what ${activeTitle} is and one example, then click Next Whiteboard Point when ready.`;
+        clearInterval(writeTimer);
+        setStatus("Explaining calmly");
+        setSpeech(calm);
+        renderBoard(calm, calm.length);
+      };
+
+      window.answerDirectly = function () {
+        const input = document.getElementById("directQuestion");
+        const q = input && input.value ? input.value.trim() : "";
+        if (!q) {
+          window.calmExplain();
+          return;
+        }
+        const current = points[ptIndex] || activeTitle;
+        const reply = `I hear you on "${q}". Looking at ${current}, let's keep it simple: understand the core idea first, and ask again anytime if you want another angle.`;
+        clearInterval(writeTimer);
+        setStatus("Answering your question");
+        setSpeech(reply);
+        renderBoard(reply, reply.length);
+        input.value = "";
+      };
+
+      window.loadSubjectTopic = function () {
+        const sel = document.getElementById("subjectPick");
+        const subj = sel ? sel.value : "Geography";
+        fetchTopicLesson(STARTER_TOPICS[subj] || subj);
+      };
+
+      window.loadCustomTopic = function () {
+        const input = document.getElementById("customTopicInput");
+        const typed = input && input.value ? input.value.trim() : "";
+        if (typed) {
+          fetchTopicLesson(typed);
+        } else {
+          window.loadSubjectTopic();
+        }
+      };
+
+      loadClassLabel();
+      window.loadSubjectTopic();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brilliants AI | Student Dashboard</title>
+  <style>
+    :root {
+      --purple-1: #7b57ff;
+      --purple-2: #5530e0;
+      --purple-3: #3c1db8;
+      --purple-soft: #efeaff;
+      --bg: #eceef7;
+      --surface: #ffffff;
+      --ink: #201a38;
+      --muted: #736d8b;
+      --line: #e4dff2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(123, 87, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 15%, rgba(6, 182, 212, 0.1), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+    }
+
+    .ceo-strip {
+      background: linear-gradient(180deg, #25174b, #190f36);
+      color: #ffffff;
+      padding: 8px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 18px rgba(20, 12, 46, 0.25);
+    }
+
+    .ceo-strip a {
+      color: #ffffff;
+      text-decoration: none;
+      background: linear-gradient(180deg, var(--purple-1), var(--purple-2));
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 3px 0 var(--purple-3), 0 6px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 130ms ease, box-shadow 130ms ease;
+    }
+
+    .ceo-strip a:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--purple-3);
+    }
+
+    .frame {
+      max-width: 1160px;
+      margin: 16px auto 28px;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 188px 1fr;
+      gap: 16px;
+      align-items: stretch;
+      perspective: 1200px;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, var(--purple-1), var(--purple-2));
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 640px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 9px 0 var(--purple-3),
+        0 22px 38px rgba(48, 25, 138, 0.32);
+    }
+
+    .logo-box {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 5px 12px rgba(24, 10, 76, 0.22);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .nav-item {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 130ms ease, background 130ms ease, box-shadow 130ms ease;
+    }
+
+    .nav-item.active,
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 10px rgba(24, 10, 76, 0.22);
+    }
+
+    .nav-item:active {
+      transform: translateY(2px);
+    }
+
+    .countdown-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      margin-top: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 14px rgba(24, 10, 76, 0.2);
+    }
+
+    .countdown-title {
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .digits {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .digit {
+      background: #ffffff;
+      color: var(--purple-2);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 6px;
+      border-radius: 6px;
+      box-shadow: 0 3px 0 #cfc4f9, 0 4px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .books-art {
+      font-size: 30px;
+      line-height: 1.05;
+    }
+
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .header-bar {
+      background: linear-gradient(180deg, #ffffff, #faf9ff);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 6px 0 #dcd6ee,
+        0 16px 28px rgba(32, 26, 56, 0.1);
+    }
+
+    .profile-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .profile-pic {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--purple-soft);
+      color: var(--purple-2);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(85, 48, 224, 0.22);
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .welcome-small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .student-name {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .photo-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .upload-btn {
+      background: linear-gradient(180deg, #f5f1ff, #e5dcff);
+      color: var(--purple-2);
+      border: 1px solid #d4c6ff;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #c9b8fc, 0 5px 10px rgba(85, 48, 224, 0.12);
+      transition: transform 120ms ease;
+    }
+
+    .upload-btn:active {
+      transform: translateY(2px);
+    }
+
+    .reset-btn {
+      background: #f8f7fc;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #e2ddef;
+      transition: transform 120ms ease;
+    }
+
+    .reset-btn:active {
+      transform: translateY(2px);
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 160px;
+      max-width: 260px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f4f2fb;
+      box-shadow: inset 0 2px 5px rgba(32, 26, 56, 0.08), 0 2px 0 #ffffff;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-sq {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #d7cbff;
+      background: linear-gradient(180deg, #f6f2ff, #e6ddff);
+      color: var(--purple-2);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 3px 0 #c7b4ff, 0 6px 12px rgba(85, 48, 224, 0.15);
+      transition: transform 120ms ease;
+    }
+
+    .icon-sq:active {
+      transform: translateY(2px);
+    }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff, #fcfbff);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 6px 0 #dcd6ee,
+        0 16px 28px rgba(32, 26, 56, 0.09);
+      transition: transform 180ms ease;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .see-all-btn {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff, #f3f0fc);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 3px 0 #dfd9f0;
+      transition: transform 120ms ease;
+    }
+
+    .see-all-btn:active {
+      transform: translateY(2px);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .course-box {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px;
+      background: linear-gradient(180deg, #ffffff, #f8f6fe);
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 5px 0 #e2dcf3,
+        0 12px 20px rgba(32, 26, 56, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    @media (hover: hover) {
+      .course-box:hover {
+        transform: translateY(-3px) rotateX(1.5deg);
+      }
+    }
+
+    .course-banner {
+      height: 82px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .banner-a { background: linear-gradient(135deg, #1d2b53, #6c47ff); }
+    .banner-b { background: linear-gradient(135deg, #c97a2b, #f0b429); }
+    .banner-c { background: linear-gradient(135deg, #3b28cc, #8b5cf6); }
+
+    .course-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .course-box-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .course-meta {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .pct-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid var(--purple-1);
+      background: #ffffff;
+      box-shadow: 0 3px 6px rgba(85, 48, 224, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--purple-2);
+      flex-shrink: 0;
+    }
+
+    .course-footer-pill {
+      background: #f1eefb;
+      border: 1px solid #e4def5;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .course-footer-pill a {
+      color: var(--purple-2);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini-stat-card {
+      background: linear-gradient(180deg, #ffffff, #fcfbff);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 6px 0 #dcd6ee,
+        0 14px 24px rgba(32, 26, 56, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mini-label {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .mini-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .ach-col {
+      font-size: 10px;
+      color: var(--muted);
+      background: #faf9fe;
+      border: 1px solid #ece8f7;
+      border-radius: 12px;
+      padding: 8px 4px;
+      box-shadow: 0 3px 0 #e4dff2;
+    }
+
+    .ach-icon {
+      font-size: 22px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .frame {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        min-height: auto;
+        flex-direction: row;
+        align-items: center;
+        padding: 10px 14px;
+        box-shadow: 0 6px 0 var(--purple-3), 0 14px 24px rgba(48, 25, 138, 0.25);
+      }
+      .logo-box,
+      .countdown-card {
+        display: none;
+      }
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .course-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ceo-strip">
+    <span>ceo: Kwaw Wesley Manuel</span>
+    <div>
+      <a href="quiz-room.html">Quiz Room</a>
+      <a href="ai-classroom.html">AI Classroom</a>
+    </div>
+  </div>
+
+  <div class="frame">
+    <aside class="sidebar">
+      <div>
+        <div class="logo-box">✦</div>
+        <nav class="nav-list">
+          <a href="dashboard.html" class="nav-item active">⌂ Home</a>
+          <a href="#coursesSection" class="nav-item">📖 Courses</a>
+          <a href="quiz-room.html" class="nav-item">✎ Quiz Room</a>
+          <a href="ai-classroom.html" class="nav-item">🎓 Classroom</a>
+          <a href="#achievementsSection" class="nav-item">🏆 Awards</a>
+        </nav>
+      </div>
+
+      <div class="countdown-card">
+        <div class="countdown-title">Exam Starts In</div>
+        <div class="digits">
+          <span class="digit">00</span>
+          <span class="digit">00</span>
+          <span class="digit">00</span>
+        </div>
+        <div class="books-art">📚</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="header-bar">
+        <div class="profile-block">
+          <div class="profile-pic" id="userInitial">A</div>
+          <div>
+            <div class="welcome-small">Welcome</div>
+            <div class="student-name" id="userDisplayName">Angela Della</div>
+          </div>
+          <div class="photo-controls">
+            <label for="profilePhotoInput" class="upload-btn">Upload Pic</label>
+            <input
+              type="file"
+              id="profilePhotoInput"
+              accept="image/*"
+              style="display: none;"
+              onchange="handlePhotoUpload(event)"
+            />
+            <button type="button" class="reset-btn" onclick="clearPhoto()">Reset</button>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchCoursesInput"
+            placeholder="Search courses or subjects..."
+            oninput="filterCourses()"
+          />
+        </div>
+
+        <div class="top-actions">
+          <a href="quiz-room.html" class="icon-sq" title="Quiz Room">✎</a>
+          <a href="ai-classroom.html" class="icon-sq" title="AI Classroom">🎓</a>
+        </div>
+      </header>
+
+      <section class="card" id="coursesSection">
+        <div class="card-top">
+          <h2 class="card-title">Active Courses</h2>
+          <a href="quiz-room.html" class="see-all-btn">See All</a>
+        </div>
+
+        <div class="course-grid" id="coursesRow">
+          <div class="course-box" data-tags="mathematics add maths algebra numbers">
+            <div class="course-banner banner-a">📐</div>
+            <div class="course-head-row">
+              <div>
+                <h3 class="course-box-title">Mathematics &amp; Add Maths</h3>
+                <div class="course-meta">Internet practice · All levels</div>
+              </div>
+              <div class="pct-ring">85%</div>
+            </div>
+            <div class="course-footer-pill">
+              <span>Ready to practise</span>
+              <a href="quiz-room.html">Start →</a>
+            </div>
+          </div>
+
+          <div class="course-box" data-tags="chemistry physics biology general science agriculture">
+            <div class="course-banner banner-b">🧪</div>
+            <div class="course-head-row">
+              <div>
+                <h3 class="course-box-title">Sciences (Bio, Chem, Phys)</h3>
+                <div class="course-meta">Core &amp; elective sciences</div>
+              </div>
+              <div class="pct-ring">70%</div>
+            </div>
+            <div class="course-footer-pill">
+              <span>Ready to practise</span>
+              <a href="quiz-room.html">Start →</a>
+            </div>
+          </div>
+
+          <div class="course-box" data-tags="computer science accounting business geography english dct">
+            <div class="course-banner banner-c">💻</div>
+            <div class="course-head-row">
+              <div>
+                <h3 class="course-box-title">Computing, Business &amp; Arts</h3>
+                <div class="course-meta">CS, Accounting, Business &amp; Geo</div>
+              </div>
+              <div class="pct-ring">90%</div>
+            </div>
+            <div class="course-footer-pill">
+              <span>Ready to practise</span>
+              <a href="quiz-room.html">Start →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-grid">
+        <section class="card">
+          <div class="card-top">
+            <h2 class="card-title">Exam Grade Statistics</h2>
+            <span class="see-all-btn" id="accPill">Weekly</span>
+          </div>
+          <canvas id="statsWave" width="480" height="185" style="width: 100%; height: 185px;"></canvas>
+        </section>
+
+        <div class="right-column">
+          <div class="mini-stats">
+            <div class="mini-stat-card">
+              <div>
+                <div class="mini-label">Total Subjects</div>
+                <div class="mini-val">12+</div>
+              </div>
+              <div style="font-size: 26px;">📘</div>
+            </div>
+
+            <div class="mini-stat-card">
+              <div>
+                <div class="mini-label">Correct Score</div>
+                <div class="mini-val" id="scoreStatValue">0</div>
+              </div>
+              <div style="font-size: 26px;">⏱️</div>
+            </div>
+          </div>
+
+          <section class="card" id="achievementsSection">
+            <div class="card-top">
+              <h2 class="card-title">Achievements</h2>
+              <span style="font-size: 11px; color: var(--muted);" id="roundCountLabel">0/4</span>
+            </div>
+            <div class="ach-grid">
+              <div class="ach-col"><span class="ach-icon">🏅</span>First Quiz</div>
+              <div class="ach-col"><span class="ach-icon">🥈</span>On Track</div>
+              <div class="ach-col"><span class="ach-icon">🥉</span>Streak</div>
+              <div class="ach-col"><span class="ach-icon">🏆</span>Master</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PHOTO_KEY = "brilliants_dashboard_photo_v1";
+
+      function getFallbackInitial() {
+        const nameEl = document.getElementById("userDisplayName");
+        const txt = nameEl && nameEl.textContent ? nameEl.textContent.trim() : "A";
+        return txt.charAt(0).toUpperCase() || "A";
+      }
+
+      function applyPhoto(dataUrl) {
+        const box = document.getElementById("userInitial");
+        
