@@ -538,6 +538,124 @@
       margin-bottom: 4px;
     }
 
+    /* Floating Friendly AI Helper */
+    .floating-ai-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(180deg, var(--purple-1), var(--purple-2));
+      color: #ffffff;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--purple-3), 0 14px 24px rgba(48, 25, 138, 0.35);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 130ms ease;
+    }
+
+    .floating-ai-btn:active {
+      transform: translateY(2px);
+    }
+
+    .floating-ai-box {
+      display: none;
+      position: fixed;
+      right: 20px;
+      bottom: 86px;
+      width: 310px;
+      max-width: calc(100vw - 32px);
+      height: 380px;
+      background: linear-gradient(180deg, #ffffff, #fcfbff);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 6px 0 #dcd6ee, 0 18px 34px rgba(32, 26, 56, 0.2);
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9999;
+    }
+
+    .floating-ai-head {
+      background: linear-gradient(180deg, var(--purple-1), var(--purple-2));
+      color: #ffffff;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .floating-ai-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .floating-ai-messages {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      background: #f8f6fe;
+    }
+
+    .floating-ai-msg {
+      padding: 8px 11px;
+      border-radius: 12px;
+      max-width: 86%;
+      line-height: 1.45;
+    }
+
+    .floating-ai-msg.bot {
+      background: var(--purple-soft);
+      color: var(--ink);
+      align-self: flex-start;
+      border: 1px solid #e4dff2;
+    }
+
+    .floating-ai-msg.user {
+      background: var(--purple-2);
+      color: #ffffff;
+      align-self: flex-end;
+    }
+
+    .floating-ai-input-row {
+      display: flex;
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .floating-ai-input-row input {
+      flex: 1;
+      border: none;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .floating-ai-input-row button {
+      border: none;
+      background: linear-gradient(180deg, var(--purple-1), var(--purple-2));
+      color: #ffffff;
+      padding: 0 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     @media (max-width: 860px) {
       .frame {
         grid-template-columns: 1fr;
@@ -603,7 +721,7 @@
           <div class="profile-pic" id="userInitial">A</div>
           <div>
             <div class="welcome-small">Welcome</div>
-            <div class="student-name" id="userDisplayName">Wesley Manuel Kwaw</div>
+            <div class="student-name" id="userDisplayName">Angela Della</div>
           </div>
           <div class="photo-controls">
             <label for="profilePhotoInput" class="upload-btn">Upload Pic</label>
@@ -732,6 +850,27 @@
     </div>
   </div>
 
+  <button type="button" class="floating-ai-btn" onclick="toggleFloatingAi()" title="Ask AI Study Helper">🤖</button>
+
+  <div class="floating-ai-box" id="floatingAiBox">
+    <div class="floating-ai-head">
+      <span>Brilliants AI Helper</span>
+      <button type="button" class="floating-ai-close" onclick="toggleFloatingAi()">✕</button>
+    </div>
+    <div class="floating-ai-messages" id="floatingAiMessages">
+      <div class="floating-ai-msg bot">Hi! Ask me any study question or topic and I'll look it up online to help you.</div>
+    </div>
+    <div class="floating-ai-input-row">
+      <input
+        type="text"
+        id="floatingAiInput"
+        placeholder="Ask a question..."
+        onkeydown="if (event.key === 'Enter') sendFloatingAiQuestion();"
+      />
+      <button type="button" onclick="sendFloatingAiQuestion()">Ask</button>
+    </div>
+  </div>
+
   <script>
     (function () {
       const PHOTO_KEY = "brilliants_dashboard_photo_v1";
@@ -744,4 +883,201 @@
 
       function applyPhoto(dataUrl) {
         const box = document.getElementById("userInitial");
-        
+        if (!box) return;
+        if (dataUrl && /^data:image\//i.test(dataUrl)) {
+          box.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = dataUrl;
+          img.alt = "Profile picture";
+          box.appendChild(img);
+        } else {
+          box.textContent = getFallbackInitial();
+        }
+      }
+
+      window.handlePhotoUpload = function (event) {
+        const file = event && event.target && event.target.files && event.target.files[0];
+        if (!file) return;
+        if (!file.type || !file.type.startsWith("image/")) {
+          alert("Please select an image file.");
+          return;
+        }
+        if (file.size > 1.5 * 1024 * 1024) {
+          alert("Please choose an image smaller than 1.5 MB.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const dataUrl = e && e.target && e.target.result ? String(e.target.result) : "";
+          if (!dataUrl) return;
+          try {
+            localStorage.setItem(PHOTO_KEY, dataUrl);
+          } catch (err) {}
+          applyPhoto(dataUrl);
+        };
+        reader.readAsDataURL(file);
+      };
+
+      window.clearPhoto = function () {
+        try {
+          localStorage.removeItem(PHOTO_KEY);
+        } catch (e) {}
+        applyPhoto("");
+        const input = document.getElementById("profilePhotoInput");
+        if (input) input.value = "";
+      };
+
+      window.filterCourses = function () {
+        const input = document.getElementById("searchCoursesInput");
+        const q = (input && input.value ? input.value : "").toLowerCase().trim();
+        document.querySelectorAll("#coursesRow .course-box").forEach((box) => {
+          const text = `${box.textContent} ${box.dataset.tags || ""}`.toLowerCase();
+          box.style.display = text.includes(q) ? "flex" : "none";
+        });
+      };
+
+      function renderWave(pct) {
+        try {
+          const canvas = document.getElementById("statsWave");
+          if (!canvas || !canvas.getContext) return;
+          const ctx = canvas.getContext("2d");
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          const safePct = Number.isFinite(Number(pct)) ? Number(pct) : 74;
+          const vals = [52, 76, 58, 84, 68, 90, safePct > 0 ? safePct : 74];
+          const step = (w - 36) / (vals.length - 1);
+
+          ctx.beginPath();
+          vals.forEach((v, i) => {
+            const x = 18 + i * step;
+            const y = h - 22 - ((Math.max(0, Math.min(100, v)) / 100) * (h - 42));
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.lineTo(18 + (vals.length - 1) * step, h - 18);
+          ctx.lineTo(18, h - 18);
+          ctx.closePath();
+
+          const grad = ctx.createLinearGradient(0, 0, 0, h);
+          grad.addColorStop(0, "rgba(119, 84, 248, 0.45)");
+          grad.addColorStop(1, "rgba(119, 84, 248, 0.04)");
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.beginPath();
+          vals.forEach((v, i) => {
+            const x = 18 + i * step;
+            const y = h - 22 - ((Math.max(0, Math.min(100, v)) / 100) * (h - 42));
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = "#6c47ff";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+          ctx.fillStyle = "#76718d";
+          ctx.font = "11px Arial";
+          days.forEach((d, i) => {
+            ctx.fillText(d, 10 + i * step, h - 4);
+          });
+        } catch (e) {}
+      }
+
+      function hydrateUser() {
+        try {
+          const raw =
+            localStorage.getItem("brilliantsStudent") ||
+            localStorage.getItem("brilliantsUser") ||
+            "null";
+          const user = JSON.parse(raw);
+          const nameEl = document.getElementById("userDisplayName");
+          if (user && user.name && nameEl) {
+            nameEl.textContent = String(user.name).trim();
+          }
+        } catch (e) {}
+
+        let savedPhoto = "";
+        try {
+          savedPhoto = localStorage.getItem(PHOTO_KEY) || "";
+        } catch (e) {}
+        applyPhoto(savedPhoto);
+      }
+
+      function hydrateStats() {
+        let stats = { count: 0, correct: 0, answered: 0, lastPct: 0 };
+        try {
+          const parsed = JSON.parse(
+            localStorage.getItem("brilliantsQuizStats") ||
+              '{"count":0,"correct":0,"answered":0,"lastPct":0}'
+          );
+          if (parsed && typeof parsed === "object") stats = parsed;
+        } catch (e) {}
+
+        const scoreEl = document.getElementById("scoreStatValue");
+        if (scoreEl) scoreEl.textContent = Number(stats.correct) || 0;
+
+        const unlocked = Math.min(4, Math.max(0, Number(stats.count) || 0));
+        const roundEl = document.getElementById("roundCountLabel");
+        if (roundEl) roundEl.textContent = `${unlocked}/4`;
+
+        const answered = Number(stats.answered) || 0;
+        const correct = Number(stats.correct) || 0;
+        const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+        const accEl = document.getElementById("accPill");
+        if (accEl) accEl.textContent = `${pct}% Acc`;
+
+        renderWave(stats.lastPct || pct);
+      }
+
+      window.toggleFloatingAi = function () {
+        const box = document.getElementById("floatingAiBox");
+        if (!box) return;
+        box.style.display = box.style.display === "flex" ? "none" : "flex";
+      };
+
+      function appendFloatingAiMsg(text, sender) {
+        const list = document.getElementById("floatingAiMessages");
+        if (!list) return;
+        const el = document.createElement("div");
+        el.className = `floating-ai-msg ${sender}`;
+        el.textContent = text;
+        list.appendChild(el);
+        list.scrollTop = list.scrollHeight;
+      }
+
+      window.sendFloatingAiQuestion = async function () {
+        const input = document.getElementById("floatingAiInput");
+        if (!input) return;
+        const query = input.value.trim();
+        if (!query) return;
+
+        input.value = "";
+        appendFloatingAiMsg(query, "user");
+        appendFloatingAiMsg("Looking that up online...", "bot");
+
+        const list = document.getElementById("floatingAiMessages");
+        const pending = list && list.lastElementChild ? list.lastElementChild : null;
+
+        try {
+          const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`);
+          if (!res.ok) throw new Error("Not found");
+          const data = await res.json();
+          if (pending) {
+            pending.textContent = data.extract || "I found a page for that, but there was no summary text.";
+          }
+        } catch (e) {
+          if (pending) {
+            pending.textContent = `I couldn't find an online summary for "${query}". Try a simpler topic or keyword.`;
+          }
+        }
+      };
+
+      hydrateUser();
+      hydrateStats();
+    })();
+  </script>
+</body>
+</html>
