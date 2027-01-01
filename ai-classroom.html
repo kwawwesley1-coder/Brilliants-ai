@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brilliants AI | AI Classroom</title>
+  <link rel="manifest" href="/Brilliants-ai/manifest.json" />
+  <meta name="theme-color" content="#5530e0" />
   <style>
     :root {
       --bg-1: #0b0718;
@@ -396,7 +398,6 @@
           y + 64
         );
 
-        // Left notes inside diagram card
         ctx.fillStyle = "#5b21b6";
         ctx.font = "bold 20px Arial";
         ctx.fillText("Nucleus", x + 24, y + 108);
@@ -414,7 +415,6 @@
           y + 164
         );
 
-        // Right visual cell drawing
         const cx = x + w - 190;
         const cy = y + 150;
 
@@ -430,7 +430,6 @@
         ctx.arc(cx - 12, cy - 4, 44, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Crown above nucleus
         ctx.strokeStyle = "#d97706";
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -446,7 +445,6 @@
         ctx.font = "bold 20px Arial";
         ctx.fillText("DNA", cx - 32, cy + 4);
 
-        // Pointer arrow
         ctx.strokeStyle = "#1e293b";
         ctx.lineWidth = 2;
         ctx.beginPath();

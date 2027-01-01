@@ -1,0 +1,23 @@
+{
+  "name": "Brilliants AI",
+  "short_name": "Brilliants AI",
+  "description": "Student study dashboard, quiz room, and AI classroom.",
+  "start_url": "/Brilliants-ai/signup.html",
+  "scope": "/Brilliants-ai/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#5530e0",
+  "icons": [
+    {
+      "src": "/Brilliants-ai/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/Brilliants-ai/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
