@@ -1,34 +1,258 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Brilliants AI</title>
+  <link rel="manifest" href="/Brilliants-ai/manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="/Brilliants-ai/brilliants-logo-192.png">
   <meta name="theme-color" content="#080d35">
 
-  <title>Brilliants AI | Learn Beyond Limits</title>
+  <style>
+    * { box-sizing: border-box; }
 
-  <meta name="description" content="Welcome to Brilliants AI, your world of brilliance.">
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f5f4fb;
+      color: #20143f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
 
-  <link rel="icon" type="image/png"
-        href="/Brilliants-ai/brilliants-favicon-48.png">
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: white;
+      border: 1px solid #ece8fa;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 28px rgba(32,20,63,.06);
+    }
 
-  <link rel="apple-touch-icon"
-        href="/Brilliants-ai/brilliants-logo-180.png">
+    .brand {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #652de8;
+      margin-bottom: 16px;
+    }
 
-  <link rel="manifest"
-        href="/Brilliants-ai/manifest.json">
+    h1 { margin: 0 0 8px; font-size: 24px; }
 
-  <script>
-    window.location.replace("./intro.html");
-  </script>
+    .sub {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: #6a6385;
+      line-height: 1.5;
+    }
+
+    .field { margin-bottom: 15px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #dcd6f2;
+      font-size: 15px;
+      color: #20143f;
+      background: white;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #652de8;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-submit:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    .msg {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .msg.err {
+      background: #fdebec;
+      color: #9e2235;
+    }
+
+    .msg.ok {
+      background: #e7f8ef;
+      color: #116b40;
+    }
+
+    .footer-links {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: #6a6385;
+    }
+
+    .footer-links a {
+      color: #652de8;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
 </head>
 
 <body>
-  <p>Welcome to Brilliants AI...</p>
+  <div class="card">
+    <div class="brand">BRILLIANTS AI</div>
 
-  <a href="./intro.html">
-    Enter Brilliants AI
-  </a>
+    <h1>Create your account ✨</h1>
+    <p class="sub">
+      Set up your student profile to start learning with Brilliants AI.
+    </p>
+
+    <form id="signupForm" novalidate>
+
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName"
+               placeholder="Enter your full name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email"
+               placeholder="example@email.com" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password"
+               placeholder="At least 8 characters" required>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword"
+               placeholder="Repeat your password" required>
+      </div>
+
+      <div class="field">
+        <label for="schoolLevel">School Level</label>
+        <select id="schoolLevel" required>
+          <option value="">Select school level</option>
+          <option value="JHS 1">JHS 1</option>
+          <option value="JHS 2">JHS 2</option>
+          <option value="JHS 3">JHS 3</option>
+          <option value="SHS 1">SHS 1</option>
+          <option value="SHS 2">SHS 2</option>
+          <option value="SHS 3">SHS 3</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">
+        Create Account &amp; Continue →
+      </button>
+
+      <div class="msg" id="msgBox"></div>
+    </form>
+
+    <div class="footer-links">
+      <a href="intro.html">← Back to Robot Screen</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("signupForm");
+    const msgBox = document.getElementById("msgBox");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function showMessage(type, message) {
+      msgBox.className = "msg " + type;
+      msgBox.textContent = message;
+      msgBox.style.display = "block";
+    }
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+      const schoolLevel = document.getElementById("schoolLevel").value;
+
+      if (!fullName) {
+        showMessage("err", "Please enter your full name.");
+        return;
+      }
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showMessage("err", "Please enter a valid email address.");
+        return;
+      }
+
+      if (password.length < 8) {
+        showMessage("err", "Password must be at least 8 characters.");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage("err", "Passwords do not match.");
+        return;
+      }
+
+      if (!schoolLevel) {
+        showMessage("err", "Please choose your school level.");
+        return;
+      }
+
+      const profile = {
+        name: fullName,
+        email: email,
+        schoolLevel: schoolLevel,
+        stage: schoolLevel.startsWith("JHS") ? "JHS" : "SHS"
+      };
+
+      try {
+        localStorage.setItem(
+          "brilliantsStudent",
+          JSON.stringify(profile)
+        );
+      } catch (error) {
+        showMessage("err", "Unable to save your profile. Please try again.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Opening your classroom...";
+
+      showMessage("ok", "Profile saved! Welcome to Brilliants AI.");
+
+      setTimeout(function() {
+        window.location.href = "./dashboard.html";
+      }, 800);
+    });
+  </script>
 </body>
 </html>
