@@ -1,15 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create Account | Brilliants AI</title>
-  <link rel="manifest" href="/Brilliants-ai/manifest.json" />
-  <meta name="theme-color" content="#5530e0" />
+  <link rel="manifest" href="/Brilliants-ai/manifest.json">
+  <meta name="theme-color" content="#080d35">
+
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -26,11 +26,11 @@
     .card {
       width: 100%;
       max-width: 440px;
-      background: #ffffff;
+      background: white;
       border: 1px solid #ece8fa;
       border-radius: 20px;
       padding: 28px 24px;
-      box-shadow: 0 10px 28px rgba(32, 20, 63, 0.06);
+      box-shadow: 0 10px 28px rgba(32,20,63,.06);
     }
 
     .brand {
@@ -41,10 +41,7 @@
       margin-bottom: 16px;
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
 
     .sub {
       margin: 0 0 20px;
@@ -53,9 +50,7 @@
       line-height: 1.5;
     }
 
-    .field {
-      margin-bottom: 15px;
-    }
+    .field { margin-bottom: 15px; }
 
     label {
       display: block;
@@ -64,15 +59,14 @@
       margin-bottom: 6px;
     }
 
-    input,
-    select {
+    input, select {
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid #dcd6f2;
       font-size: 15px;
       color: #20143f;
-      background: #ffffff;
+      background: white;
     }
 
     .btn-submit {
@@ -81,15 +75,16 @@
       border: none;
       border-radius: 12px;
       background: #652de8;
-      color: #ffffff;
+      color: white;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
       margin-top: 6px;
     }
 
-    .btn-submit:hover {
-      background: #5320cc;
+    .btn-submit:disabled {
+      opacity: .65;
+      cursor: wait;
     }
 
     .msg {
@@ -111,12 +106,6 @@
       color: #116b40;
     }
 
-    .msg a {
-      color: inherit;
-      font-weight: 700;
-      text-decoration: underline;
-    }
-
     .footer-links {
       margin-top: 18px;
       text-align: center;
@@ -131,36 +120,45 @@
     }
   </style>
 </head>
+
 <body>
   <div class="card">
     <div class="brand">BRILLIANTS AI</div>
+
     <h1>Create your account ✨</h1>
-    <p class="sub">Set up your student profile to start practising in the Quiz Room.</p>
+    <p class="sub">
+      Set up your student profile to start learning with Brilliants AI.
+    </p>
 
     <form id="signupForm" novalidate>
+
       <div class="field">
         <label for="fullName">Full Name</label>
-        <input type="text" id="fullName" placeholder="Enter your full name" />
+        <input type="text" id="fullName"
+               placeholder="Enter your full name" required>
       </div>
 
       <div class="field">
         <label for="email">Email Address</label>
-        <input type="email" id="email" placeholder="example@email.com" />
+        <input type="email" id="email"
+               placeholder="example@email.com" required>
       </div>
 
       <div class="field">
         <label for="password">Password</label>
-        <input type="password" id="password" placeholder="At least 8 characters" />
+        <input type="password" id="password"
+               placeholder="At least 8 characters" required>
       </div>
 
       <div class="field">
         <label for="confirmPassword">Confirm Password</label>
-        <input type="password" id="confirmPassword" placeholder="Repeat your password" />
+        <input type="password" id="confirmPassword"
+               placeholder="Repeat your password" required>
       </div>
 
       <div class="field">
         <label for="schoolLevel">School Level</label>
-        <select id="schoolLevel">
+        <select id="schoolLevel" required>
           <option value="">Select school level</option>
           <option value="JHS 1">JHS 1</option>
           <option value="JHS 2">JHS 2</option>
@@ -171,32 +169,37 @@
         </select>
       </div>
 
-      <button type="submit" class="btn-submit">Create Account &amp; Continue →</button>
+      <button type="submit" class="btn-submit" id="submitBtn">
+        Create Account &amp; Continue →
+      </button>
+
       <div class="msg" id="msgBox"></div>
     </form>
 
     <div class="footer-links">
-      <a href="index.html">← Back to Welcome</a> · <a href="intro.html">Go to Intro</a>
+      <a href="intro.html">← Back to Welcome</a>
     </div>
   </div>
 
   <script>
     const form = document.getElementById("signupForm");
     const msgBox = document.getElementById("msgBox");
+    const submitBtn = document.getElementById("submitBtn");
 
-    function showMessage(type, htmlText) {
+    function showMessage(type, message) {
       msgBox.className = "msg " + type;
-      msgBox.innerHTML = htmlText;
+      msgBox.textContent = message;
       msgBox.style.display = "block";
     }
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", function(event) {
       event.preventDefault();
 
       const fullName = document.getElementById("fullName").value.trim();
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
-      const confirmPassword = document.getElementById("confirmPassword").value;
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
       const schoolLevel = document.getElementById("schoolLevel").value;
 
       if (!fullName) {
@@ -204,13 +207,13 @@
         return;
       }
 
-      if (!email || !email.includes("@")) {
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         showMessage("err", "Please enter a valid email address.");
         return;
       }
 
       if (password.length < 8) {
-        showMessage("err", "Password must be at least 8 characters long.");
+        showMessage("err", "Password must be at least 8 characters.");
         return;
       }
 
@@ -232,20 +235,23 @@
       };
 
       try {
-        localStorage.setItem("brilliantsStudent", JSON.stringify(profile));
-      } catch (err) {
-        showMessage("err", "Could not save profile in browser storage.");
+        localStorage.setItem(
+          "brilliantsStudent",
+          JSON.stringify(profile)
+        );
+      } catch (error) {
+        showMessage("err", "Unable to save your profile. Please try again.");
         return;
       }
 
-      showMessage(
-        "ok",
-        'Profile saved! <a href="intro.html">Click here to continue →</a>'
-      );
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Opening your classroom...";
 
-      setTimeout(function () {
-        window.location.href = "intro.html";
-      }, 400);
+      showMessage("ok", "Profile saved! Welcome to Brilliants AI.");
+
+      setTimeout(function() {
+        window.location.href = "./dashboard.html";
+      }, 800);
     });
   </script>
 </body>
