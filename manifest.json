@@ -1,23 +1,24 @@
 {
   "name": "Brilliants AI",
   "short_name": "Brilliants AI",
-  "description": "Student study dashboard, quiz room, and AI classroom.",
-  "start_url": "/Brilliants-ai/signup.html",
+  "description": "Smart student learning companion for JHS and SHS.",
+  "start_url": "/Brilliants-ai/intro.html",
   "scope": "/Brilliants-ai/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#000000",
-  "theme_color": "#5530e0",
+  "background_color": "#080d35",
+  "theme_color": "#080d35",
   "icons": [
     {
-      "src": "/Brilliants-ai/icon-192.png",
+      "src": "/Brilliants-ai/brilliants-logo-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/Brilliants-ai/icon-512.png",
+      "src": "/Brilliants-ai/brilliants-logo-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
