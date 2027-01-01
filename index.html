@@ -6,6 +6,7 @@
   <title>Create Account | Brilliants AI</title>
   <link rel="manifest" href="/Brilliants-ai/manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="/Brilliants-ai/brilliants-logo-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/Brilliants-ai/brilliants-logo-180.png">
   <meta name="theme-color" content="#080d35">
 
   <style>
@@ -34,11 +35,21 @@
     }
 
     .brand {
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       font-size: 22px;
       font-weight: 800;
       color: #652de8;
       margin-bottom: 16px;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
     }
 
     h1 { margin: 0 0 8px; font-size: 24px; }
@@ -123,7 +134,10 @@
 
 <body>
   <div class="card">
-    <div class="brand">BRILLIANTS AI</div>
+    <div class="brand">
+      <img src="/Brilliants-ai/brilliants-logo-192.png" alt="Brilliants AI robot logo">
+      <span>BRILLIANTS AI</span>
+    </div>
 
     <h1>Create your account ✨</h1>
     <p class="sub">
